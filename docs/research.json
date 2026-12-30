@@ -1,0 +1,86 @@
+{
+  "generated": "2026-12-30",
+  "symbol": "QQQ",
+  "source": "Public third-party QQQ-Data archive (source provenance not independently verified)",
+  "sourceUrl": "https://github.com/jameswdonoghue/QQQ-Data/blob/main/QQQ.csv",
+  "first": "2013-01-02",
+  "last": "2026-07-13",
+  "bars": 3401,
+  "trainEnd": "2021-12-31",
+  "testStart": "2022-01-01",
+  "method": "Completed daily OHLCV bars, signal at close, next open entry, stop/target expressed in prior 14-session ATR, stop first when both touched, gap-through-stop at opening price, 0.10% round-trip modeled cost, non-overlapping per rule. Short borrow costs and dividends not modeled; raw prices. Rules specified retrospectively; chronological holdout is not prospective validation. Archive is stale and does not support current signals.",
+  "strategies": [
+    {
+      "name": "Trend pullback",
+      "side": "Long",
+      "horizon": 10,
+      "stopAtr": 1.5,
+      "targetAtr": 3,
+      "description": "20-day average above 50-day average, close above 50-day average and within 0.7 ATR of the 20-day average, with a higher close than the previous day.",
+      "train": {
+        "n": 83,
+        "win": 39.8,
+        "targetHit": 18.1,
+        "meanR": -0.065,
+        "medianR": -1.041,
+        "maxDrawdownR": 18.22
+      },
+      "test": {
+        "n": 37,
+        "win": 45.9,
+        "targetHit": 21.6,
+        "meanR": 0.002,
+        "medianR": -1.03,
+        "maxDrawdownR": 5.17
+      }
+    },
+    {
+      "name": "Range breakout",
+      "side": "Long",
+      "horizon": 20,
+      "stopAtr": 2,
+      "targetAtr": 4,
+      "description": "Close above the preceding 20-session high with volume above 1.2 times the prior 20-session mean.",
+      "train": {
+        "n": 32,
+        "win": 34.4,
+        "targetHit": 18.8,
+        "meanR": -0.126,
+        "medianR": -1.041,
+        "maxDrawdownR": 9.57
+      },
+      "test": {
+        "n": 12,
+        "win": 75,
+        "targetHit": 16.7,
+        "meanR": 0.617,
+        "medianR": 0.838,
+        "maxDrawdownR": 1.04
+      }
+    },
+    {
+      "name": "Failed rally",
+      "side": "Short",
+      "horizon": 5,
+      "stopAtr": 1.5,
+      "targetAtr": 3,
+      "description": "Trades above the prior five-session high, closes back below that high, and closes below its opening price.",
+      "train": {
+        "n": 141,
+        "win": 29.8,
+        "targetHit": 5.7,
+        "meanR": -0.291,
+        "medianR": -0.507,
+        "maxDrawdownR": 44.28
+      },
+      "test": {
+        "n": 70,
+        "win": 32.9,
+        "targetHit": 2.9,
+        "meanR": -0.341,
+        "medianR": -0.595,
+        "maxDrawdownR": 24.39
+      }
+    }
+  ]
+}
