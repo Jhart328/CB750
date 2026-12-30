@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "symbol": "QQQ",
+  "rule": "200-day trend",
+  "mode": "Research / paper only",
+  "created": "2026-12-30",
+  "weeklyDate": "2026-12-24",
+  "weeklyAdjustedClose": 680.840027,
+  "adjustedSma200": 686.62881256,
+  "observations": 200,
+  "stance": "CASH",
+  "source": "Third-party adjusted-close archive, not independently audited; last weekly close cross-checked against Stock Analysis.",
+  "sourceUrl": "https://github.com/manisahni/marketdata/blob/main/daily_adjclose.csv",
+  "referenceUrl": "https://stockanalysis.com/etf/qqq/history/",
+  "note": "December 24 is the last completed trading week (Christmas holiday). The reference model is below its 200-session adjusted average. This is an indicative research state, not a verified executable signal. No position has been entered.",
+  "forward": {
+    "start": 10000,
+    "decisions": [],
+    "bars": [],
+    "checkedThrough": null,
+    "note": "No prospective weekly decision or fill recorded yet. Begin with the next completed week after publication; never backdate a trade."
+  }
+}
