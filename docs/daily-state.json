@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "symbol": "QQQ",
+  "asOf": "2026-12-29",
+  "status": "NO PAPER ENTRY",
+  "close": 674.72,
+  "sma200": 687.47,
+  "sma5": 676.14,
+  "regime": "Below 200-session average",
+  "checks": [
+    {
+      "id": "pullback",
+      "name": "Trend pullback",
+      "status": "Not triggered",
+      "reason": "Two lower closes, but the long-side regime filter fails."
+    },
+    {
+      "id": "breakout",
+      "name": "10-day breakout",
+      "status": "Not triggered",
+      "reason": "Long-side regime filter fails."
+    },
+    {
+      "id": "bear",
+      "name": "Bear-market breakdown",
+      "status": "Research only",
+      "reason": "Negative development expectancy and only 15 development trades; excluded from forward entries."
+    }
+  ],
+  "source": "Third-party adjusted-close archive through Dec 24, extended using Stock Analysis Dec 28–29 adjusted closes; the full series is not independently audited. No live execution.",
+  "sources": [
+    "https://github.com/manisahni/marketdata/blob/main/daily_adjclose.csv",
+    "https://stockanalysis.com/etf/qqq/history/?p=daily"
+  ],
+  "forward": {
+    "started": "2026-12-30",
+    "plans": [],
+    "bars": [],
+    "checkedThrough": null,
+    "note": "Prospective monitoring begins after publication; no new daily-model plans or fills yet."
+  }
+}
