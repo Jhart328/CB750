@@ -26,12 +26,30 @@
     {
       "title": "Bullish daily reclaim — research only",
       "condition": "A completed daily close above $674.72 followed by a successful retest of $673.30–$674.72 would support studying a recovery toward $679.33 and then the December 24 high of $683.49; require reasonable reward relative to risk.",
-      "invalidation": "Daily close back below $673.30 or a break of the subsequent retest low; do not treat the current intraday quote as a confirmed close."
+      "invalidation": "Daily close back below $673.30 or a break of the subsequent retest low; do not treat the current intraday quote as a confirmed close.",
+      "direction": "Long",
+      "horizon": "2–10 sessions",
+      "entry": "Daily close above $674.72, then a successful retest of $673.30–$674.72. Entry only after confirmation; actual fill unknown.",
+      "targets": [
+        "$679.33",
+        "$683.49"
+      ],
+      "stop": "Daily close below $673.30 or break of the actual retest low; whichever is the planned invalidation.",
+      "evidence": "This specific reclaim setup has not been backtested. No verified win probability."
     },
     {
       "title": "Bearish failed reclaim — research only",
       "condition": "A rally into $673.30–$674.72 that fails and closes below the zone could support studying continuation toward the December 23 low of $666.39 and December 22 low of $663.36. Do not chase weakness into these references.",
-      "invalidation": "Sustained daily reclaim above $674.72 or the rejection swing high. The archived failed-rally strategy had negative expectancy and does not validate this scenario."
+      "invalidation": "Sustained daily reclaim above $674.72 or the rejection swing high. The archived failed-rally strategy had negative expectancy and does not validate this scenario.",
+      "direction": "Short",
+      "horizon": "2–5 sessions",
+      "entry": "Failed rally into $673.30–$674.72 followed by a daily close below that zone. Entry only after confirmation; actual fill unknown.",
+      "targets": [
+        "$666.39",
+        "$663.36"
+      ],
+      "stop": "Sustained reclaim above $674.72 or the rejection swing high.",
+      "evidence": "This specific failed-reclaim setup has not been backtested. The different archived failed-rally rule had negative expectancy."
     }
   ],
   "risk": "Federal Reserve minutes are scheduled today; year-end liquidity, gaps and reversal risk are material. No verified current win probability or executable order. Daily swing hypotheses are distinct from intraday chart indicators.",
