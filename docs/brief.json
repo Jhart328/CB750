@@ -1,0 +1,48 @@
+{
+  "asOf": "2026-12-30T12:33:00-05:00",
+  "symbol": "QQQ",
+  "status": "NO VALIDATED TRADE",
+  "summary": "QQQ was trading below its previous close at the cited midday snapshot. The broader US market was under pressure as AI-related gains faded ahead of Federal Reserve minutes. None of QuantEdge’s three historical rules passed its evidence filter, so this is market context, not an entry signal.",
+  "quote": {
+    "price": 671.3,
+    "changePct": -0.51,
+    "kind": "Intraday snapshot, not a streaming quote"
+  },
+  "levels": [
+    {
+      "name": "Prior session high",
+      "value": 679.33
+    },
+    {
+      "name": "Prior session low",
+      "value": 673.3
+    },
+    {
+      "name": "Previous close",
+      "value": 674.72
+    }
+  ],
+  "watch": [
+    {
+      "title": "Reclaim scenario",
+      "condition": "Watch whether price can regain the previous session's range and hold a retest; do not assume a recovery from a single touch.",
+      "invalidation": "A return below reclaimed support weakens the hypothesis."
+    },
+    {
+      "title": "Rejection scenario",
+      "condition": "Watch whether a rally back toward prior-session support fails and establishes a lower high.",
+      "invalidation": "A sustained reclaim weakens the bearish hypothesis."
+    }
+  ],
+  "risk": "Federal Reserve minutes and year-end liquidity can increase volatility. No current trade entry, target or probability has been validated.",
+  "sources": [
+    {
+      "title": "Stock Analysis — QQQ prices and previous session",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "Reuters — market context, Dec 30, 2026",
+      "url": "https://www.reuters.com/legal/government/wall-st-futures-subdued-ai-jitters-persist-fed-minutes-tap-2026-12-30/"
+    }
+  ]
+}
