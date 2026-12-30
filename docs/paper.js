@@ -49,34 +49,3 @@ function paperPortfolio(bars,results,costRate=.001){
  }
  return {starting,positions,days,last:days.at(-1)||null};
 }
-(function(){
- const $=id=>document.getElementById(id), node=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
- const money=x=>Number.isFinite(x)?'$'+x.toFixed(2):'—';
- const fmtR=x=>Number.isFinite(x)?(x>=0?'+':'')+x.toFixed(2)+'R':'—';
- async function refresh(){
- try{let res=await fetch('./paper.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!res.ok)throw Error();let d=await res.json();if(d.symbol!=='QQQ'||!Array.isArray(d.bars)||!Array.isArray(d.plans))throw Error();
- let results=d.plans.map(p=>({p,r:evaluatePaper(p,d.bars,Number.isFinite(d.costRate)?d.costRate:.001)}));
- $('paperCoverage').textContent=(d.checkedThrough?'Completed sessions checked through '+d.checkedThrough+'. ':'')+(d.coverage||'');
- let stale=!d.checkedThrough||!Number.isFinite(Date.parse(d.checkedThrough))||(Date.now()-Date.parse(d.checkedThrough)>5*86400000);
- $('paperFresh').textContent=stale?'NOT LIVE / AWAITING DATA':'DAILY BARS ONLY';
- let closed=results.filter(x=>Number.isFinite(x.r.netR));
- $('paperTotal').textContent=String(results.length);$('paperClosed').textContent=String(closed.length);$('paperNet').textContent=closed.length?fmtR(closed.reduce((s,x)=>s+x.r.netR,0)):'—';
- const portfolio=paperPortfolio(d.bars,results,Number.isFinite(d.costRate)?d.costRate:.001),last=portfolio.last;
- const cash=x=>Number.isFinite(x)?(x<0?'−':'')+'for(let {p,r,shares} of portfolio.positions){let e=node('article',null,'tile plan '+(p.side==='Long'?'bull':'bear'));let top=node('div',null,'summarybar');top.append(node('h3',p.title),node('span',r.status.toUpperCase(),'statuslabel'));e.append(top,node('p',p.side+' · First target '+money(p.target)+' · Fixed stop '+money(p.stop),'small'));let dl=node('dl');for(let [k,v] of [['Entry',r.entryDate&&r.status!=='Skipped'?money(r.entry)+' · '+r.entryDate:'Not filled'],['Trigger',r.signalDate||'Not confirmed'],['Exit',r.exitDate?money(r.exit)+' · '+r.exitDate:'—'],['Simulated shares',String(shares)],['Modeled net result',fmtR(r.netR)],['Modeled realized P/L',Number.isFinite(r.exit)&&shares?cash(shares*((p.side==='Long'?1:-1)*(r.exit-r.entry)-r.entry*(Number.isFinite(d.costRate)?d.costRate:.001))):'—']])dl.append(node('dt',k),node('dd',v));e.append(dl,node('p',r.note,'small'));$('paperRows').append(e)}
- }catch(e){$('paperFresh').textContent='TRACKING UNAVAILABLE';$('paperCoverage').textContent='Could not load verified observations. No new modeled result is available.'}}
- refresh();setInterval(refresh,300000);
-})();+Math.abs(x).toFixed(2):'—';
- $('simBalance').textContent=cash(last?last.equity:portfolio.starting);
- $('simDaily').textContent=cash(last?.daily);
- $('simTotal').textContent=cash(last?.total);
- $('simAverage').textContent=cash(last?last.total/portfolio.days.length:null);
- $('simRealized').textContent=cash(last?.realized);
- $('simOpen').textContent=cash(last?.unrealized);
- $('simDate').textContent=last?'Latest verified session: '+last.date+' · Not an intraday update.':'No completed observations yet. Starting balance only; no profit or loss measured.';
- $('simDays').replaceChildren();
- for(let day of portfolio.days.slice(-30).reverse()){let tr=node('tr');for(let x of [day.date,cash(day.daily),cash(day.realized),cash(day.unrealized),cash(day.equity)])tr.append(node('td',x));$('simDays').append(tr)}
- if(!portfolio.days.length){let tr=node('tr'),td=node('td','Awaiting first completed session');td.colSpan=5;tr.append(td);$('simDays').append(tr)}
- $('paperRows').replaceChildren();for(let {p,r} of results){let e=node('article',null,'tile plan '+(p.side==='Long'?'bull':'bear'));let top=node('div',null,'summarybar');top.append(node('h3',p.title),node('span',r.status.toUpperCase(),'statuslabel'));e.append(top,node('p',p.side+' · First target '+money(p.target)+' · Fixed stop '+money(p.stop),'small'));let dl=node('dl');for(let [k,v] of [['Entry',r.entryDate&&r.status!=='Skipped'?money(r.entry)+' · '+r.entryDate:'Not filled'],['Trigger',r.signalDate||'Not confirmed'],['Exit',r.exitDate?money(r.exit)+' · '+r.exitDate:'—'],['Modeled net result',fmtR(r.netR)]])dl.append(node('dt',k),node('dd',v));e.append(dl,node('p',r.note,'small'));$('paperRows').append(e)}
- }catch(e){$('paperFresh').textContent='TRACKING UNAVAILABLE';$('paperCoverage').textContent='Could not load verified observations. No new modeled result is available.'}}
- refresh();setInterval(refresh,300000);
-})();
