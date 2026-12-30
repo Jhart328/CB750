@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "asOf": "2026-12-30T13:02:00-05:00",
+  "session": "2026-12-30",
+  "status": "WAIT — NO CONFIRMED TRADE",
+  "summary": "December 30 research snapshot: Asian markets were mixed to higher in the later session, European shares edged higher early, and U.S. equities weakened during the day. Do not force a trade into year-end volatility. The automated engine currently evaluates only two long-side QQQ daily rules.",
+  "global": [
+    {
+      "region": "Asia",
+      "market": "Japan / Hong Kong / China",
+      "detail": "Nikkei +0.50%, Hang Seng +1.01%, Shanghai Composite +0.59% as of 03:10 ET on December 30; regional tech risks remain.",
+      "source": "https://www.adrbny.com/market-analysis/daily-dr-market-summary/adrnews.2026-12-30-streetaccount-summary-asian-market-recap-nikkei-050-hang-seng-101-shanghai-composite-059-as-of-0310-et.html"
+    },
+    {
+      "region": "Europe",
+      "market": "STOXX 600",
+      "detail": "European shares edged higher in early trading on December 30; not a live quote or closing result.",
+      "source": "https://www.reuters.com/markets/europe/european-shares-set-best-month-since-april-fed-minutes-eyed-2026-12-30/"
+    },
+    {
+      "region": "United States",
+      "market": "QQQ / SPY",
+      "detail": "QQQ was down 0.77% at 1:02 p.m. ET. Fed minutes and year-end liquidity are relevant risks. Snapshot, not streaming.",
+      "source": "https://stockanalysis.com/etf/qqq/history/"
+    }
+  ],
+  "setups": [
+    {
+      "symbol": "QQQ",
+      "title": "Bullish daily reclaim — research only",
+      "direction": "Long",
+      "entry": "Daily close above $674.72, then a successful retest of $673.30–$674.72. Entry only after confirmation; actual fill unknown.",
+      "stop": "Daily close below $673.30 or break of the actual retest low; whichever is the planned invalidation.",
+      "targets": [
+        "$679.33",
+        "$683.49"
+      ],
+      "horizon": "2–10 sessions",
+      "evidence": "This specific reclaim setup has not been backtested. No verified win probability.",
+      "status": "WATCH ONLY — NOT TRIGGERED"
+    },
+    {
+      "symbol": "QQQ",
+      "title": "Bearish failed reclaim — research only",
+      "direction": "Short",
+      "entry": "Failed rally into $673.30–$674.72 followed by a daily close below that zone. Entry only after confirmation; actual fill unknown.",
+      "stop": "Sustained reclaim above $674.72 or the rejection swing high.",
+      "targets": [
+        "$666.39",
+        "$663.36"
+      ],
+      "horizon": "2–5 sessions",
+      "evidence": "This specific failed-reclaim setup has not been backtested. The different archived failed-rally rule had negative expectancy.",
+      "status": "WATCH ONLY — NOT TRIGGERED"
+    }
+  ],
+  "risk": {
+    "balance": 10000,
+    "perTrade": 25,
+    "combined": 50,
+    "goal": "Protect capital; only register a paper entry when a tested rule qualifies. A 2R target represents $50 on $25 planned risk before execution differences, not a daily profit quota or forecast."
+  },
+  "sources": [
+    {
+      "title": "Stock Analysis — QQQ dated price history and 1:02 p.m. ET snapshot",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "Stock Analysis — SPY dated price history and 1:04 p.m. ET snapshot",
+      "url": "https://stockanalysis.com/etf/spy/history/"
+    },
+    {
+      "title": "Reuters — Wall Street and AI weakness ahead of Fed minutes, December 30",
+      "url": "https://www.reuters.com/legal/government/wall-st-futures-subdued-ai-jitters-persist-fed-minutes-tap-2026-12-30/"
+    },
+    {
+      "title": "Federal Reserve — December 2026 calendar",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "title": "BNY / StreetAccount — Asian session recap",
+      "url": "https://www.adrbny.com/market-analysis/daily-dr-market-summary/adrnews.2026-12-30-streetaccount-summary-asian-market-recap-nikkei-050-hang-seng-101-shanghai-composite-059-as-of-0310-et.html"
+    },
+    {
+      "title": "Reuters — European shares, December 30",
+      "url": "https://www.reuters.com/markets/europe/european-shares-set-best-month-since-april-fed-minutes-eyed-2026-12-30/"
+    }
+  ]
+}
