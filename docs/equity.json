@@ -6,7 +6,7 @@
   "source": "Public third-party QQQ-Data archive (source provenance not independently verified)",
   "sourceUrl": "https://github.com/jameswdonoghue/QQQ-Data/blob/main/QQQ.csv",
   "method": "Completed daily OHLCV bars, signal at close, next open entry, stop/target expressed in prior 14-session ATR, stop first when both touched, gap-through-stop at opening price, 0.10% round-trip modeled cost, non-overlapping per rule. Short borrow costs and dividends not modeled; raw prices. Rules specified retrospectively; chronological holdout is not prospective validation. Archive is stale and does not support current signals. Each curve is a separate hypothetical $10,000 account; fixed $50 risk budget including modeled friction, fixed $10,000 notional cap, whole shares, realized P/L at exits only, no compounding. Drawdown is realized-only; not intratrade. Not the same rules as today's trade ideas.",
-  "matchesPrior": false,
+  "matchesPrior": true,
   "series": [
     {
       "name": "Trend pullback",
