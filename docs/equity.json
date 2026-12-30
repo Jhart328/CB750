@@ -1,0 +1,530 @@
+{
+  "start": "2022-01-01",
+  "end": "2026-07-13",
+  "bars": 3401,
+  "starting": 10000,
+  "source": "Public third-party QQQ-Data archive (source provenance not independently verified)",
+  "sourceUrl": "https://github.com/jameswdonoghue/QQQ-Data/blob/main/QQQ.csv",
+  "method": "Completed daily OHLCV bars, signal at close, next open entry, stop/target expressed in prior 14-session ATR, stop first when both touched, gap-through-stop at opening price, 0.10% round-trip modeled cost, non-overlapping per rule. Short borrow costs and dividends not modeled; raw prices. Rules specified retrospectively; chronological holdout is not prospective validation. Archive is stale and does not support current signals. Each curve is a separate hypothetical $10,000 account; fixed $50 risk budget including modeled friction, fixed $10,000 notional cap, whole shares, realized P/L at exits only, no compounding. Drawdown is realized-only; not intratrade. Not the same rules as today's trade ideas.",
+  "matchesPrior": false,
+  "series": [
+    {
+      "name": "Trend pullback",
+      "count": 37,
+      "meanR": 0.002,
+      "win": 45.9,
+      "net": 31.83,
+      "drawdown": 216.41,
+      "points": [
+        {
+          "date": "2022-01-01",
+          "equity": 10000
+        },
+        {
+          "date": "2022-04-11",
+          "equity": 9955.8
+        },
+        {
+          "date": "2022-08-26",
+          "equity": 9909.23
+        },
+        {
+          "date": "2022-09-15",
+          "equity": 9868.29
+        },
+        {
+          "date": "2022-12-16",
+          "equity": 9825.68
+        },
+        {
+          "date": "2023-03-09",
+          "equity": 9783.59
+        },
+        {
+          "date": "2023-03-22",
+          "equity": 9870.03
+        },
+        {
+          "date": "2023-05-05",
+          "equity": 9913.39
+        },
+        {
+          "date": "2023-07-14",
+          "equity": 10000.16
+        },
+        {
+          "date": "2023-08-16",
+          "equity": 9957.1
+        },
+        {
+          "date": "2023-12-13",
+          "equity": 10037.96
+        },
+        {
+          "date": "2024-01-19",
+          "equity": 10129.44
+        },
+        {
+          "date": "2024-03-15",
+          "equity": 10084.59
+        },
+        {
+          "date": "2024-04-02",
+          "equity": 10110.71
+        },
+        {
+          "date": "2024-04-04",
+          "equity": 10062.72
+        },
+        {
+          "date": "2024-04-15",
+          "equity": 10018.66
+        },
+        {
+          "date": "2024-06-12",
+          "equity": 10109.94
+        },
+        {
+          "date": "2024-07-24",
+          "equity": 10064.49
+        },
+        {
+          "date": "2024-10-01",
+          "equity": 10082.77
+        },
+        {
+          "date": "2024-10-23",
+          "equity": 10033.18
+        },
+        {
+          "date": "2024-10-31",
+          "equity": 9985.41
+        },
+        {
+          "date": "2024-11-19",
+          "equity": 9995.01
+        },
+        {
+          "date": "2024-12-06",
+          "equity": 10078.67
+        },
+        {
+          "date": "2025-01-02",
+          "equity": 10030.31
+        },
+        {
+          "date": "2025-01-10",
+          "equity": 9985.63
+        },
+        {
+          "date": "2025-01-30",
+          "equity": 9996.28
+        },
+        {
+          "date": "2025-02-19",
+          "equity": 10047.81
+        },
+        {
+          "date": "2025-08-18",
+          "equity": 10103.59
+        },
+        {
+          "date": "2025-09-02",
+          "equity": 10061.93
+        },
+        {
+          "date": "2025-09-15",
+          "equity": 10136.5
+        },
+        {
+          "date": "2025-10-27",
+          "equity": 10227.97
+        },
+        {
+          "date": "2025-11-14",
+          "equity": 10163.05
+        },
+        {
+          "date": "2025-12-10",
+          "equity": 10192.03
+        },
+        {
+          "date": "2026-01-06",
+          "equity": 10196.37
+        },
+        {
+          "date": "2026-01-20",
+          "equity": 10133.99
+        },
+        {
+          "date": "2026-02-04",
+          "equity": 10093.16
+        },
+        {
+          "date": "2026-06-09",
+          "equity": 10055.44
+        },
+        {
+          "date": "2026-06-26",
+          "equity": 10031.83
+        }
+      ]
+    },
+    {
+      "name": "Range breakout",
+      "count": 12,
+      "meanR": 0.617,
+      "win": 75,
+      "net": 303.47,
+      "drawdown": 49.13,
+      "points": [
+        {
+          "date": "2022-01-01",
+          "equity": 10000
+        },
+        {
+          "date": "2022-12-07",
+          "equity": 9958.7
+        },
+        {
+          "date": "2023-02-27",
+          "equity": 9961.57
+        },
+        {
+          "date": "2023-05-30",
+          "equity": 10040.91
+        },
+        {
+          "date": "2023-07-14",
+          "equity": 10097.3
+        },
+        {
+          "date": "2023-12-13",
+          "equity": 10161.71
+        },
+        {
+          "date": "2024-02-09",
+          "equity": 10243.37
+        },
+        {
+          "date": "2024-07-17",
+          "equity": 10228.47
+        },
+        {
+          "date": "2024-12-05",
+          "equity": 10267.18
+        },
+        {
+          "date": "2024-12-18",
+          "equity": 10218.05
+        },
+        {
+          "date": "2025-06-11",
+          "equity": 10248.29
+        },
+        {
+          "date": "2025-07-28",
+          "equity": 10297.28
+        },
+        {
+          "date": "2025-10-16",
+          "equity": 10303.47
+        }
+      ]
+    },
+    {
+      "name": "Failed rally",
+      "count": 70,
+      "meanR": -0.341,
+      "win": 32.9,
+      "net": -980.12,
+      "drawdown": 1004.81,
+      "points": [
+        {
+          "date": "2022-01-01",
+          "equity": 10000
+        },
+        {
+          "date": "2022-03-10",
+          "equity": 10024.69
+        },
+        {
+          "date": "2022-03-28",
+          "equity": 9980.68
+        },
+        {
+          "date": "2022-04-28",
+          "equity": 9998.58
+        },
+        {
+          "date": "2022-06-07",
+          "equity": 9999.44
+        },
+        {
+          "date": "2022-07-05",
+          "equity": 10016.69
+        },
+        {
+          "date": "2022-07-20",
+          "equity": 9971.53
+        },
+        {
+          "date": "2022-07-29",
+          "equity": 9926.28
+        },
+        {
+          "date": "2022-08-11",
+          "equity": 9881.97
+        },
+        {
+          "date": "2022-10-13",
+          "equity": 9905.67
+        },
+        {
+          "date": "2022-10-25",
+          "equity": 9865.27
+        },
+        {
+          "date": "2022-11-21",
+          "equity": 9905.38
+        },
+        {
+          "date": "2023-01-10",
+          "equity": 9879.55
+        },
+        {
+          "date": "2023-01-23",
+          "equity": 9834.66
+        },
+        {
+          "date": "2023-03-22",
+          "equity": 9786.61
+        },
+        {
+          "date": "2023-04-12",
+          "equity": 9810.32
+        },
+        {
+          "date": "2023-04-25",
+          "equity": 9846.94
+        },
+        {
+          "date": "2023-05-18",
+          "equity": 9797.1
+        },
+        {
+          "date": "2023-05-26",
+          "equity": 9752.02
+        },
+        {
+          "date": "2023-06-14",
+          "equity": 9710.17
+        },
+        {
+          "date": "2023-06-26",
+          "equity": 9757.59
+        },
+        {
+          "date": "2023-07-19",
+          "equity": 9710.79
+        },
+        {
+          "date": "2023-08-03",
+          "equity": 9743.64
+        },
+        {
+          "date": "2023-08-29",
+          "equity": 9698
+        },
+        {
+          "date": "2023-09-11",
+          "equity": 9695.12
+        },
+        {
+          "date": "2023-10-06",
+          "equity": 9656.01
+        },
+        {
+          "date": "2023-10-19",
+          "equity": 9707.16
+        },
+        {
+          "date": "2023-11-14",
+          "equity": 9654.94
+        },
+        {
+          "date": "2023-11-22",
+          "equity": 9605.07
+        },
+        {
+          "date": "2023-12-06",
+          "equity": 9637.55
+        },
+        {
+          "date": "2023-12-21",
+          "equity": 9613.58
+        },
+        {
+          "date": "2024-01-03",
+          "equity": 9694.95
+        },
+        {
+          "date": "2024-01-19",
+          "equity": 9650.06
+        },
+        {
+          "date": "2024-02-20",
+          "equity": 9647.26
+        },
+        {
+          "date": "2024-03-01",
+          "equity": 9601.4
+        },
+        {
+          "date": "2024-03-15",
+          "equity": 9617.17
+        },
+        {
+          "date": "2024-04-08",
+          "equity": 9611.4
+        },
+        {
+          "date": "2024-05-14",
+          "equity": 9576.61
+        },
+        {
+          "date": "2024-05-23",
+          "equity": 9523.26
+        },
+        {
+          "date": "2024-06-12",
+          "equity": 9476
+        },
+        {
+          "date": "2024-07-03",
+          "equity": 9433.21
+        },
+        {
+          "date": "2024-07-16",
+          "equity": 9450.43
+        },
+        {
+          "date": "2024-08-08",
+          "equity": 9457.54
+        },
+        {
+          "date": "2024-08-16",
+          "equity": 9416.83
+        },
+        {
+          "date": "2024-08-27",
+          "equity": 9424.44
+        },
+        {
+          "date": "2024-09-24",
+          "equity": 9391.01
+        },
+        {
+          "date": "2024-11-18",
+          "equity": 9443.96
+        },
+        {
+          "date": "2024-12-03",
+          "equity": 9406.76
+        },
+        {
+          "date": "2024-12-12",
+          "equity": 9388.59
+        },
+        {
+          "date": "2025-01-24",
+          "equity": 9366.68
+        },
+        {
+          "date": "2025-02-14",
+          "equity": 9332.31
+        },
+        {
+          "date": "2025-04-30",
+          "equity": 9312.87
+        },
+        {
+          "date": "2025-05-12",
+          "equity": 9278.33
+        },
+        {
+          "date": "2025-05-29",
+          "equity": 9238.77
+        },
+        {
+          "date": "2025-06-12",
+          "equity": 9222.01
+        },
+        {
+          "date": "2025-07-21",
+          "equity": 9173.09
+        },
+        {
+          "date": "2025-07-31",
+          "equity": 9112.04
+        },
+        {
+          "date": "2025-08-18",
+          "equity": 9101.94
+        },
+        {
+          "date": "2025-09-12",
+          "equity": 9066.47
+        },
+        {
+          "date": "2025-09-19",
+          "equity": 9020.35
+        },
+        {
+          "date": "2025-10-10",
+          "equity": 9104.14
+        },
+        {
+          "date": "2025-12-11",
+          "equity": 9100.49
+        },
+        {
+          "date": "2026-01-05",
+          "equity": 9106.45
+        },
+        {
+          "date": "2026-01-21",
+          "equity": 9133.14
+        },
+        {
+          "date": "2026-02-19",
+          "equity": 9165.02
+        },
+        {
+          "date": "2026-03-17",
+          "equity": 9175.08
+        },
+        {
+          "date": "2026-04-28",
+          "equity": 9150.93
+        },
+        {
+          "date": "2026-05-06",
+          "equity": 9109.5
+        },
+        {
+          "date": "2026-05-11",
+          "equity": 9065.55
+        },
+        {
+          "date": "2026-06-03",
+          "equity": 9028.93
+        },
+        {
+          "date": "2026-06-29",
+          "equity": 9019.88
+        }
+      ]
+    }
+  ]
+}
