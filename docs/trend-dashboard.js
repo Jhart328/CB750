@@ -1,0 +1,18 @@
+
+(function(){
+const $=id=>document.getElementById(id),el=(tag,t,c)=>{let n=document.createElement(tag);if(t!=null)n.textContent=t;if(c)n.className=c;return n},money=x=>Number.isFinite(x)?(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—',pct=x=>Number.isFinite(x)?x.toFixed(1)+'%':'—';
+const get=async file=>{let r=await fetch(file+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)throw Error(file);return r.json()};
+function svg(tag,attrs,t){let n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(t!=null)n.textContent=t;return n}
+let report;
+function draw(segment){
+ if(!report)return;let s=report.strategies, colors=['#8caffb','#70dfb3','#a9aab6'],data=s.map(a=>a[segment]),all=data.flatMap(a=>a.points.map(p=>p.equity)),start=Math.min(...data.map(a=>Date.parse(a.points[0].date))),end=Math.max(...data.map(a=>Date.parse(a.points.at(-1).date))),lo=Math.floor(Math.min(10000,...all)/1000)*1000,hi=Math.ceil(Math.max(...all)/1000)*1000,x=d=>78+600*(Date.parse(d)-start)/(end-start),y=v=>240-202*(v-lo)/(hi-lo),g=$('trendCurve');
+ g.replaceChildren();for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;g.append(svg('line',{x1:78,x2:678,y1:y(v),y2:y(v),stroke:'#334255'}),svg('text',{x:70,y:y(v)+4,fill:'#a7b5c5','font-size':12,'text-anchor':'end'},'$'+Math.round(v).toLocaleString('en-US')))}
+ let years=new Set();for(let p of data[0].points){let yr=p.date.slice(0,4);if(!years.has(yr)){years.add(yr);g.append(svg('text',{x:x(p.date),y:267,fill:'#a7b5c5','font-size':11,'text-anchor':'middle'},yr))}}
+ $('trendLegend').replaceChildren();$('trendTable').replaceChildren();
+ for(let i=0;i<s.length;i++){let a=data[i],line=a.points.map((p,j)=>(j?'L ':'M ')+x(p.date)+' '+y(p.equity)).join(' ');g.append(svg('path',{d:line,fill:'none',stroke:colors[i],'stroke-width':i===1?3:2,'stroke-linejoin':'round'}));let l=el('span'),dot=el('i',null,'curveDot');dot.style.background=colors[i];l.append(dot,document.createTextNode(s[i].name));$('trendLegend').append(l);let tr=el('tr');for(let v of [s[i].name,money(a.finalEquity),pct(a.returnPct),pct(a.cagr),pct(a.drawdown),pct(a.exposure)])tr.append(el('td',v));$('trendTable').append(tr)}
+ $('trendPeriod').textContent=(segment==='evaluation'?report.evaluation:report.development)+' · $10,000 start per model · daily marked equity, monthly chart points.';
+}
+async function loadReport(){try{report=await get('./trend-research.json');draw($('trendSegment').value);$('trendMethod').textContent=report.method}catch{$('trendPeriod').textContent='Research report unavailable.'}}$('trendSegment').onchange=()=>draw($('trendSegment').value);
+async function loadState(){try{let d=await get('./trend-state.json');let age=(Date.now()-Date.parse(d.weeklyDate+'T00:00:00Z'))/86400000,stale=age>10||age<0||!Number.isFinite(age);$('trendStance').textContent=stale?'Data stale · wait':d.stance==='CASH'?'Cash / wait':'Long candidate';$('trendWeek').textContent=d.weeklyDate+' · last weekly adjusted-close observation';$('trendClose').textContent=money(d.weeklyAdjustedClose);$('trendMA').textContent=money(d.adjustedSma200);$('trendContext').textContent=d.note+' '+d.source;$('trendForward').textContent=d.forward?.note||'No forward record available.';$('trendStateSource').href=d.sourceUrl}catch{$('trendStance').textContent='Data unavailable';$('trendContext').textContent='No current model signal has been confirmed.'}}
+loadReport();loadState();setInterval(loadState,300000);
+})();
