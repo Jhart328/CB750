@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "symbol": "QQQ",
+  "publishedAt": "2026-12-30T13:02:00-05:00",
+  "checkedThrough": null,
+  "coverage": "Awaiting the first completed regular trading session after publication; no price observations or modeled fills yet.",
+  "sourceUrl": "https://stockanalysis.com/etf/qqq/history/",
+  "costRate": 0.001,
+  "bars": [],
+  "plans": [
+    {
+      "id": "2026-12-30-reclaim",
+      "title": "QQQ bullish reclaim",
+      "side": "Long",
+      "publishedDate": "2026-12-30",
+      "lower": 673.3,
+      "upper": 674.72,
+      "stop": 673.3,
+      "target": 679.33,
+      "referenceTarget": 683.49,
+      "watchSessions": 5,
+      "holdSessions": 10,
+      "minRR": 1.5
+    },
+    {
+      "id": "2026-12-30-rejection",
+      "title": "QQQ bearish rejection",
+      "side": "Short",
+      "publishedDate": "2026-12-30",
+      "lower": 673.3,
+      "upper": 674.72,
+      "stop": 674.72,
+      "target": 666.39,
+      "referenceTarget": 663.36,
+      "watchSessions": 5,
+      "holdSessions": 5,
+      "minRR": 1.5
+    }
+  ]
+}
